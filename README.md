@@ -1,19 +1,17 @@
-# Pothole Detection System (BSc Engineering Thesis)
+# Road Damage / Pothole Detection System (Engineering Thesis)
 
-![Pothole detection bounding boxes example on a road surface]
-
-This repository contains the source code for my Bachelor's Engineering Thesis. The project focuses on developing an automated pothole detection system using deep learning, specifically the state-of-the-art **YOLOv10** object detection model.
+This repository contains the source code for my Engineering Thesis (B.Sc.). The project focuses on developing an automated pothole and road surface damage detection system using deep learning, specifically the **YOLOv10** object detection model.
 
 ## 📌 About the Project
-Road maintenance is a critical aspect of urban infrastructure. This project aims to automate the detection of road surface damage (potholes) from images/video using computer vision. 
+Road maintenance is a critical aspect of urban infrastructure. This project aims to automate the detection of road surface damage (potholes) from images and video using computer vision.
 
-The system utilizes the **YOLOv10m (Medium)** architecture. The training pipeline has been heavily optimized with specific data augmentation strategies to improve the model's robustness in various lighting and weather conditions.
+The system utilizes the **YOLOv10m (Medium)** architecture. The training pipeline has been optimized with specific data augmentation strategies to improve the model's robustness in various lighting and weather conditions.
 
 ### Key Features
-* **Model:** YOLOv10m (Medium)
-* **High Resolution:** Trained on 960x960 pixel images for better detection of small road defects.
-* **Advanced Augmentation:** Utilizes Mosaic, Mixup, spatial transformations, and HSV color adjustments to prevent overfitting.
-* **Hardware Acceleration:** Configured for CUDA (GPU) to drastically reduce training time.
+- **Model:** YOLOv10m (Medium)
+- **High Resolution:** Trained on 960x960 pixel images for better detection of small road defects.
+- **Advanced Augmentation:** Utilizes Mosaic, Mixup, spatial transformations, and HSV color adjustments to prevent overfitting.
+- **Hardware Acceleration:** Configured for CUDA (GPU) to significantly reduce training time.
 
 ---
 
@@ -35,14 +33,22 @@ To run this project, you need Python installed and a CUDA-enabled GPU.
 
 ### ⚠️ VRAM Requirements
 Because this configuration uses a Medium model (`YOLOv10m`) paired with a high image resolution (`960x960`) and a `batch_size` of 20, it is highly memory-intensive:
-* **~24 GB VRAM** (e.g., RTX 3090 / 4090) is recommended to run the default script without modifications.
-* **8 GB - 12 GB VRAM:** If you are using a standard GPU, you **must** decrease the `batch_size` in the script to `8` or `4` to avoid `CUDA OutOfMemoryError`.
+- **~24 GB VRAM** (e.g., RTX 3090 / 4090) is recommended to run the default script without modifications.
+- **8 GB - 12 GB VRAM:** If you are using a standard GPU, you **must** decrease the `batch_size` in the script to `8` or `4` to avoid `CUDA OutOfMemoryError`.
 
 ### Dependencies
-* `torch` (PyTorch with CUDA support)
-* `ultralytics` (YOLO framework)
+- `torch` (PyTorch with CUDA support)
+- `ultralytics` (YOLO framework)
 
 Install the required packages using pip:
 ```bash
-pip install torch torchvision torchaudio --index-url [https://download.pytorch.org/whl/cu118](https://download.pytorch.org/whl/cu118)
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 pip install ultralytics
+```
+
+## 🚀 Usage
+To start training the model, run:
+```bash
+python train.py
+```
+*(Adjust the script name and arguments to match your repository structure.)*
